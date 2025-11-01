@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator | Aysh-Codes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="./bmi age.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-weight"></i> BMI Calculator</h1>
+            <p class="tagline">Calculate your Body Mass Index and track your health</p>
+            <p class="copyright">© 2025 Aysh-Codes (Team Creative Babar)</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2><i class="fas fa-calculator"></i> Calculate Your BMI</h2>
+                <div class="units">
+                    <input type="radio" id="metric" name="units" value="metric" checked>
+                    <label for="metric">Metric (kg, cm)</label>
+                    
+                    <input type="radio" id="imperial" name="units" value="imperial">
+                    <label for="imperial">Imperial (lbs, ft/in)</label>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="age"><i class="fas fa-user"></i> Age</label>
+                        <input type="number" id="age" placeholder="Enter age" min="2" max="120">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
+                        <select id="gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="weight"><i class="fas fa-weight-hanging"></i> Weight</label>
+                    <input type="number" id="weight" placeholder="Enter weight">
+                </div>
+                
+                <div class="input-group" id="height-metric">
+                    <label for="height-cm"><i class="fas fa-ruler-vertical"></i> Height (cm)</label>
+                    <input type="number" id="height-cm" placeholder="Enter height in cm">
+                </div>
+                
+                <div class="input-group" id="height-imperial" style="display: none;">
+                    <label for="height-ft"><i class="fas fa-ruler-vertical"></i> Height</label>
+                    <div class="height-inputs">
+                        <div>
+                            <input type="number" id="height-ft" placeholder="Feet" min="0" max="8">
+                        </div>
+                        <div>
+                            <input type="number" id="height-in" placeholder="Inches" min="0" max="11">
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="calculate-btn">
+                    <i class="fas fa-calculator"></i> Calculate BMI
+                </button>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-chart-line"></i> Your BMI Result</h2>
+                <div class="bmi-value">--</div>
+                <div class="bmi-category">--</div>
+                <div class="age-group" id="age-group-text"></div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <div class="progress-label">Underweight</div>
+                        <div class="progress-label">Normal</div>
+                        <div class="progress-label">Overweight</div>
+                        <div class="progress-label">Obese</div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-bar underweight-bar" style="height: 0%; background-color: #f39c12;">
+                        <span>18.5</span>
+                    </div>
+                    <div class="chart-bar normal-bar" style="height: 0%; background-color: #2ecc71;">
+                        <span>24.9</span>
+                    </div>
+                    <div class="chart-bar overweight-bar" style="height: 0%; background-color: #e67e22;">
+                        <span>29.9</span>
+                    </div>
+                    <div class="chart-bar obese-bar" style="height: 0%; background-color: #e74c3c;">
+                        <span>30+</span>
+                    </div>
+                </div>
+                <div class="chart-labels">
+                    <div class="chart-label">Underweight</div>
+                    <div class="chart-label">Normal</div>
+                    <div class="chart-label">Overweight</div>
+                    <div class="chart-label">Obese</div>
+                </div>
+                
+                <div class="health-tip">
+                    <i class="fas fa-lightbulb"></i> <span id="health-tip-text">Enter your details to get a health tip</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-running"></i> Health Visualization</h2>
+            <div class="visualization-container">
+                <div class="human-figure">
+                    <div class="head"></div>
+                    <div class="body"></div>
+                    <div class="arms"></div>
+                    <div class="legs">
+                        <div class="leg"></div>
+                        <div class="leg"></div>
+                    </div>
+                    <div class="dumbbell">
+                        <div class="weight weight-left"></div>
+                        <div class="weight weight-right"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card info-section">
+            <h2><i class="fas fa-info-circle"></i> BMI Categories</h2>
+            <div class="bmi-categories">
+                <div class="category underweight">
+                    <i class="fas fa-utensils"></i>
+                    <div class="category-value">&lt; 18.5</div>
+                    <div>Underweight</div>
+                </div>
+                <div class="category normal">
+                    <i class="fas fa-thumbs-up"></i>
+                    <div class="category-value">18.5 - 24.9</div>
+                    <div>Normal</div>
+                </div>
+                <div class="category overweight">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="category-value">25 - 29.9</div>
+                    <div>Overweight</div>
+                </div>
+                <div class="category obese">
+                    <i class="fas fa-heartbeat"></i>
+                    <div class="category-value">≥ 30</div>
+                    <div>Obese</div>
+                </div>
+            </div>
+        </div>
+        <br><br>
+
+         <div class="card">
+            <h2><i class="fas fa-star"></i> Why Use Our Health Calculator?</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <i class="fas fa-heart"></i>
+                    <h3>Health Monitoring</h3>
+                    <p>Track your BMI and understand your health status with accurate calculations.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Visual Analytics</h3>
+                    <p>Get clear visual representations of your health metrics with charts and progress bars.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Personalized Tips</h3>
+                    <p>Receive customized health recommendations based on your age and BMI results.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Aysh-Codes | All Rights Reserved</p>
+            <p>This tool is for informational purposes only. Consult a healthcare professional for medical advice.</p>
+        </footer>
+    </div>
+
+<script src="./bmi age.js"></script>
+
+</body>
+</html>
